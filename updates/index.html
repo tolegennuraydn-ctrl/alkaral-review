@@ -215,7 +215,7 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
         <span>${esc(it.who)} · ${esc((it.created || '').slice(0, 16).replace('T', ' '))}</span></div>
         ${it.old ? `<pre><b>Было:</b> ${esc(it.old)}</pre>` : ''}<pre><b>Сейчас:</b> ${esc(it.new)}</pre>
         ${(it.files || []).length ? `<div class="files">Файлы: ${it.files.length}</div>` : ''}
-        <div class="st">${s ? esc(s.text) + (s.link ? ` · <a href="${esc(s.link)}">открыть</a>` : '') : '⏳ Принято — в течение часа заблокируем старое и учтём новое'}</div></div>`;
+        <div class="st">${s ? esc(s.text) + (s.link ? ` · <a href="${esc(/^https:\/\//i.test(String(s.link)) ? s.link : '#')}">открыть</a>` : '') : '⏳ Принято — в течение часа заблокируем старое и учтём новое'}</div></div>`;
     }).join('') : '<div class="item">Пока сообщений нет.</div>';
   }
   load(); setInterval(load, 60000);

@@ -357,8 +357,8 @@
     const L = document.getElementById('ideasList'), esc = (x) => String(x || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     L.innerHTML = (DATA.ideas || []).length ? DATA.ideas.map((i) => `<div class="idea"><div class="t">${i.kind === 'reference' ? '📎 Референс' : '✨ Задание · ' + esc(i.format)} ·
       ${i.when === 'asap' ? 'как можно скорее' : 'план ' + esc(i.for_month)} · ${esc(i.who)} · ${esc(i.created)}</div>
-      ${i.kind === 'reference' && i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.link)}</a>` : ''}<div>${esc(i.text)}</div>
-      <div class="s">${esc(i.status)}${i.result ? ` · <a href="${esc(i.result)}" target="_blank" rel="noopener">смотреть</a>` : ''}</div></div>`).join('')
+      ${i.kind === 'reference' && i.link ? `<a href="${esc(/^https:\/\//i.test(String(i.link)) ? i.link : '#')}" target="_blank" rel="noopener">${esc(i.link)}</a>` : ''}<div>${esc(i.text)}</div>
+      <div class="s">${esc(i.status)}${i.result ? ` · <a href="${esc(/^https:\/\//i.test(String(i.result)) ? i.result : '#')}" target="_blank" rel="noopener">смотреть</a>` : ''}</div></div>`).join('')
       : '<div class="note">Пока нет идей и заданий. Отправить можно по кнопке выше — ссылка для Даны.</div>'; }
   const pc = document.getElementById('pieces');
   for (const p of DATA.pieces) { const [name, c] = STAGE[p.stage] || [p.stage, '#999']; const d = el('div', 'pc'); d.title = name; const i = el('i'); i.style.background = c;

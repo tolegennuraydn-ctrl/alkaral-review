@@ -231,10 +231,10 @@ document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.sea
     const items = docs.filter((d) => d.path.startsWith('submissions/idea-')).map((d) => d.data).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
     document.getElementById('list').innerHTML = items.length ? items.map((it) => {
       const s = st[it.id], when = it.when === 'asap' ? 'как можно скорее' : 'план: ' + lbl(it.for_month || next[0]);
-      const status = s ? esc(s.text) + (s.link ? ` · <a href="${esc(s.link)}">открыть</a>` : '') : (it.when === 'asap' ? '⏳ Принято — возьмём в работу при утренней проверке' : '⏳ Принято');
+      const status = s ? esc(s.text) + (s.link ? ` · <a href="${esc(/^https:\/\//i.test(String(s.link)) ? s.link : '#')}">открыть</a>` : '') : (it.when === 'asap' ? '⏳ Принято — возьмём в работу при утренней проверке' : '⏳ Принято');
       return `<div class="item"><div class="top"><span>${it.kind === 'reference' ? '📎 Референс' : '✨ Задание · ' + esc(it.format)} · ${when}</span>
         <span>${esc(it.who)} · ${esc((it.created || '').slice(0, 16).replace('T', ' '))}</span></div>
-        ${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.link)}</a>` : ''}
+        ${it.link ? `<a href="${esc(/^https:\/\//i.test(String(it.link)) ? it.link : '#')}" target="_blank" rel="noopener">${esc(it.link)}</a>` : ''}
         <pre>${esc(it.note || it.prompt)}</pre>${(it.files || []).length ? `<div class="files">Файлы: ${it.files.length}</div>` : ''}
         <div class="st">${status}</div></div>`;
     }).join('') : '<div class="item">Пока ничего не отправлено.</div>';

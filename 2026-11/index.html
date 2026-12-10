@@ -597,7 +597,7 @@ async function renderAttachments(piece) {
   const past = (m) => (m.round && m.uid === me ? $(`.rfiles[data-round="${Number(m.round)}"]`, card) : null);
   const list = Object.entries(atts).filter(([, m]) => m.piece === piece).sort((a, b) => a[1].created.localeCompare(b[1].created));
   const seen = { image: 0, audio: 0 };
-  for (const [, m] of list) { seen[m.kind] = Math.max(seen[m.kind] + 1, m.num || 0); if (!m.num) m.num = seen[m.kind]; }
+  for (const [, m] of list) { m.num = Math.max(0, Math.floor(Number(m.num)) || 0); seen[m.kind] = Math.max(seen[m.kind] + 1, m.num); if (!m.num) m.num = seen[m.kind]; }  // num is reviewer data: a number only (audit 10 Dec 2026)
   for (const [id, m] of list) {
     const who = m.uid === me ? 'Вы' : (names[m.uid] || 'Проверяющий');
     const del = m.uid === me && !m.round ? `<button class="x" type="button" title="Удалить" aria-label="Удалить">✕</button>` : '';

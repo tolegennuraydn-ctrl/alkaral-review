@@ -123,7 +123,7 @@ window.PLAN = {"cfg": {"url": "https://script.google.com/macros/s/AKfycbwmMn17LD
   <section class="card" id="c-${esc(it.id)}" data-id="${esc(it.id)}">
     <div class="meta">№${esc(it.n)} · ${esc(it.when)} · ${esc(it.format)} · ${esc(it.lang)}</div>
     <h2>${esc(it.title)}</h2>
-    ${(it.ideas || []).map((d) => `<div class="idea">💡 <b>По вашей идее</b> (${esc(d.created)}): ${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link)}</a> — ` : ''}«${esc(d.text)}»</div>`).join('')}
+    ${(it.ideas || []).map((d) => `<div class="idea">💡 <b>По вашей идее</b> (${esc(d.created)}): ${d.link ? `<a href="${esc(/^https:\/\//i.test(String(d.link)) ? d.link : '#')}" target="_blank" rel="noopener">${esc(d.link)}</a> — ` : ''}«${esc(d.text)}»</div>`).join('')}
     <div class="sum">${it.summary}</div>
     <details><summary>Все тексты и детали</summary><div class="full">${it.full}</div></details>
     <div class="dec">${['approve', 'revise', 'reject'].map((d) => `<button type="button" data-d="${d}">${{ approve: '✅ Одобрить', revise: '✏️ Доработать', reject: '✖ Отклонить' }[d]}</button>`).join('')}</div>
