@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AL KARAL · SEO</title>
+<style>
+  /* Nur, 10 Dec 2026: «for al karals site - we need to add page called SEO - so when they have a post for seo optimiszation - they can just upload that in there and it will post it too.» */
+  :root { --g:#2F6A2B; --gd:#1F4A1D; --line:#DCE3D3; --bg:#F2F4EE; --ink:#1C1F1A; --mut:#5d6a55; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); margin:0; }
+  header { background:var(--gd); color:#fff; padding:18px 20px; }
+  header h1 { margin:0; font-size:21px; } header p { margin:6px 0 0; font-size:14px; opacity:.85; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .grid { display:grid; grid-template-columns:3fr 2fr; gap:16px; align-items:start; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
+  .card h2 { margin:0 0 4px; font-size:18px; } .hint { font-size:13px; color:var(--mut); line-height:1.45; margin:4px 0 0; }
+  label { display:block; font-weight:700; font-size:14px; margin:14px 0 5px; }
+  label span { font-weight:400; color:var(--mut); }
+  input[type=text], textarea, select { width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  input[type=file] { max-width:100%; font:inherit; font-size:14px; }
+  textarea { min-height:90px; resize:vertical; } #sText { min-height:220px; line-height:1.45; }
+  .btn { font:inherit; font-weight:800; border:0; border-radius:10px; padding:12px 20px; cursor:pointer; background:var(--g); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .x { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:2px 8px; cursor:pointer; color:#B5452F; }
+  .count { font-size:13px; color:var(--mut); margin-top:5px; }
+  .imgs { list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:6px; }
+  .imgs li { display:flex; gap:10px; align-items:center; font-size:13px; border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
+  .imgs img { width:54px; height:54px; object-fit:cover; border-radius:6px; flex:none; background:#eee; }
+  .imgs span { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .msg { font-size:14px; font-weight:700; margin-top:10px; min-height:20px; } .ok { color:var(--g); } .err { color:#B5452F; }
+  .got { background:#F4FAF1; border:1px solid #B9D69A; border-radius:14px; padding:14px 16px; margin:0 0 16px; font-size:15px; line-height:1.5; }
+  .got h2 { margin:0 0 6px; font-size:18px; color:var(--gd); } .got ul { margin:0; padding-left:20px; }
+  .chk { display:flex; gap:10px; align-items:flex-start; font-weight:600; } .chk input { width:18px; height:18px; margin-top:2px; flex:none; } .chk span { font-weight:600; color:var(--ink); }
+  .bar { height:8px; background:#e6eadf; border-radius:5px; overflow:hidden; margin-top:12px; } .bar i { display:block; height:100%; width:0; background:var(--g); transition:width .2s; }
+  .imgs video { width:54px; height:54px; object-fit:cover; border-radius:6px; flex:none; background:#111; }
+  h3 { font-size:17px; margin:22px 0 8px; }
+  .item { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; font-size:14px; line-height:1.45; }
+  .item .top { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; color:var(--mut); font-size:13px; }
+  .item b.t { display:block; font-size:16px; margin-top:4px; overflow-wrap:anywhere; }
+  .item .st { margin-top:6px; font-weight:700; } .item a { color:var(--gd); word-break:break-all; }
+  .namebar { background:#FFF6DF; border-bottom:1px solid #EBCB7A; padding:14px 20px; }
+  .namebar form { max-width:720px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:15px; }
+  .namebar input { flex:1; min-width:180px; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
+  .ver { font-size:11px; color:var(--mut); text-align:right; margin-top:20px; }
+</style>
+<script>
+window.REVIEW_CLIENT='al-karal';window.REVIEW_LEGACY_TOKEN=true;
+// Personal access for every client page (12 Nov 2026). The link a person gets carries their token once (…?t=<token>&r=<id>&name=<Name>).
+// It is kept on this device, taken out of the address bar (so it is not shared with a copied link or a screenshot) and sent with
+// every request as `t`. The web app decides who the writer is from the token alone. No token → the page is view-only.
+// The token arrives as …?t=<token> (personal link) or …#t=<token> (from the entry page where a client types their code — the part
+// after # is never sent to a server). It is kept per client (window.REVIEW_CLIENT), because several clients' sites can share one
+// web address and one browser: one client's login must never be offered to another client's pages.
+(function () {
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: token lives for this tab */ } } };
+  var KEY = window.REVIEW_CLIENT ? 'review_token:' + window.REVIEW_CLIENT : 'review_token';
+  var q = new URLSearchParams(location.search), t = q.get('t'), hash = location.hash || '';
+  var h = /(^#|&)t=([^&]*)/.exec(hash);
+  if (!t && h) { try { t = decodeURIComponent(h[2]); } catch (e) { t = ''; } }
+  if (h) hash = hash.replace(/(^#|&)t=[^&]*/, '$1').replace(/^#&/, '#').replace(/^#$/, '');
+  if (t) {
+    store.set(KEY, t);
+    q.delete('t');
+    var rest = q.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + hash); } catch (e) { /* keep going */ }
+  }
+  // a client whose people logged in before logins were kept per client (window.REVIEW_LEGACY_TOKEN) keeps working without a new link
+  window.REVIEW_TOKEN = t || store.get(KEY) || (window.REVIEW_LEGACY_TOKEN && KEY !== 'review_token' ? store.get('review_token') : '') || '';
+  if (!window.REVIEW_TOKEN) {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.REVIEW_NO_BANNER) return;   // the review page shows its own view-only notice
+      var bar = document.createElement('div');
+      bar.setAttribute('role', 'alert');
+      bar.style.cssText = 'background:#FFF6DF;border-bottom:1px solid #EBCB7A;padding:12px 20px;font:15px system-ui,-apple-system,sans-serif;color:#1C1F1A;text-align:center';
+      bar.textContent = 'Страница открыта только для просмотра. Чтобы сохранять решения и комментарии, откройте её по вашей персональной ссылке.';
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
+  }
+})();
+</script>
+</head>
+<body>
+<header><h1>AL KARAL · SEO</h1>
+<p style="margin:8px 0 0"><a data-home href="../" style="color:#fff;font-weight:700">← На главную</a></p>
+<p>Есть готовый пост для SEO? Загрузите сюда видео или фото и текст — мы опубликуем его в Instagram, TikTok и YouTube без изменений.</p></header>
+<main>
+<div class="got" id="got" hidden></div>
+<div class="grid">
+  <form class="card" id="fSeo" autocomplete="off">
+    <h2>📝 Новый SEO-пост</h2>
+    <label for="sMedia">Видео или фото</label>
+    <input type="file" id="sMedia" accept="video/mp4,video/quicktime,image/jpeg" multiple>
+    <p class="hint">Одно видео (MP4 или MOV, до 95 МБ) или до 10 фото (JPG). На YouTube публикуется только видео.</p>
+    <ul class="imgs" id="imgs"></ul>
+    <label for="sTitle">Заголовок</label>
+    <input type="text" id="sTitle" maxlength="95" required>
+    <p class="hint">До 95 знаков. Это название видео на YouTube.</p>
+    <label for="sText">Текст поста (с ключевыми словами и хэштегами)</label>
+    <textarea id="sText" required></textarea>
+    <div class="count" id="count"></div>
+    <label class="chk"><input type="checkbox" id="sAi"> <span>Видео или фото созданы с помощью ИИ</span></label>
+    <div style="margin-top:16px"><button class="btn" type="submit">Отправить пост</button></div>
+    <div class="bar" hidden><i></i></div>
+    <div class="msg" aria-live="polite"></div>
+  </form>
+  <div class="card">
+    <h2>Что происходит после отправки</h2>
+    <p class="hint" style="font-size:14.5px">1. Пост сразу попадает к нам — вы увидите его в списке ниже.<br>2. Мы публикуем его как есть: видео, фото и текст не меняем.<br>3. Когда пост опубликован, рядом с ним появится отметка.</p>
+  </div>
+</div>
+<h3>Ваши SEO-посты</h3>
+<div id="list"><div class="item">Загружаю…</div></div>
+<div class="ver">версия 10.12 08:21 UTC</div>
+</main>
+<script>
+window.SEO_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbwmMn17LDiwZiK8vuKw0-dK31qMaHZMPuVUeZmpHPs5uyN93RpO70BWAiLC73AjNSoi/exec"};
+document.querySelectorAll('[data-home]').forEach((a) => { a.href += location.search; });
+(() => {
+  const C = window.SEO_CONFIG, BUCKET = '0000-00', PIECE = 6 * 1048576, MAX_VIDEO = 95 * 1048576, MAX_IMG = 8 * 1048576, MAX_TEXT = 2200;
+  const VIDEO = ['video/mp4', 'video/quicktime'], IMAGE = ['image/jpeg'];
+  const $ = (id) => document.getElementById(id);
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  async function call(body) {
+    let last;
+    for (let t = 0; t < 3; t++) {
+      try {
+        const r = await fetch(C.url, { method: 'POST', body: JSON.stringify({ ...body, t: window.REVIEW_TOKEN, month: BUCKET }) });
+        const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j;
+      } catch (e) { last = e; if (e && e.message === 'auth') break; await new Promise((ok) => setTimeout(ok, 800 * 2 ** t)); }
+    }
+    throw last;
+  }
+  // ---- who: the personal login decides it on the server; the name is only asked when the device does not know it yet
+  const q = new URLSearchParams(location.search);
+  const rid = (q.get('r') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  let name = q.get('name') || ls.get('review_name'), uid = rid ? 'r_' + rid : (ls.get('review_uid') || 'r_' + Math.random().toString(36).slice(2, 10));
+  ls.set('review_uid', uid); if (name) ls.set('review_name', name);
+  const ready = name ? Promise.resolve() : new Promise((done) => {
+    const bar = document.createElement('div'); bar.className = 'namebar';
+    bar.innerHTML = '<form><label for="nm" style="margin:0">Как вас зовут?</label><input id="nm" placeholder="Например: Дана" required><button class="btn">Продолжить</button></form>';
+    document.querySelector('header').after(bar);
+    bar.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = bar.querySelector('input').value.trim(); if (!v) return; name = v; ls.set('review_name', v); bar.remove(); done(); });
+  });
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mb = (n) => (Math.max(n, 104858) / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',');
+  const WHERE = { video: 'Instagram, TikTok, YouTube', images: 'Instagram, TikTok (на YouTube — только видео)' };
+
+  // ---- media: one video, or up to 10 photos
+  let media = [];   // { blob, name, video: bool, info }
+  const kind = () => (media.length && media[0].video ? 'video' : 'images');
+  function drawMedia() {
+    $('imgs').innerHTML = media.map((m, i) => `<li>${m.video ? `<video muted playsinline preload="metadata" src="${m.url}#t=0.1"></video>` : `<img alt="" src="${m.url}">`}<span><b>${esc(m.name)}</b><br>${mb(m.blob.size)} МБ${m.info ? ' · ' + esc(m.info) : ''}</span><button type="button" class="x" data-i="${i}" aria-label="Убрать">✕</button></li>`).join('');
+  }
+  function probe(m) {   // length and frame size of the video, shown back to the client
+    const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+    v.onloadedmetadata = () => { if (isFinite(v.duration)) { m.seconds = Math.round(v.duration); m.w = v.videoWidth; m.h = v.videoHeight;
+      m.info = `${Math.floor(m.seconds / 60)}:${String(m.seconds % 60).padStart(2, '0')} · ${m.w}×${m.h}`; drawMedia(); } };
+    v.src = m.url;
+  }
+  const note = (t, cls) => { const msg = document.querySelector('#fSeo .msg'); msg.className = 'msg' + (cls ? ' ' + cls : ''); msg.textContent = t; };
+  $('sMedia').addEventListener('change', (e) => {
+    const add = [...e.target.files]; e.target.value = ''; note('');
+    for (const f of add) {
+      const type = (f.type || '').split(';')[0], video = VIDEO.includes(type);
+      if (!video && !IMAGE.includes(type)) { note(`Файл «${f.name}» не подходит: нужно видео MP4 / MOV или фото JPG.`, 'err'); continue; }
+      if (video && f.size > MAX_VIDEO) { note(`Видео «${f.name}» больше 95 МБ — сожмите его и выберите снова.`, 'err'); continue; }
+      if (!video && f.size > MAX_IMG) { note(`Фото «${f.name}» больше 8 МБ — уменьшите его и выберите снова.`, 'err'); continue; }
+      if (video) { media.forEach((m) => URL.revokeObjectURL(m.url)); media = []; }           // a video replaces what was chosen
+      else if (media.length && media[0].video) { note('В одном посте — либо одно видео, либо фото. Уберите видео, чтобы добавить фото.', 'err'); continue; }
+      else if (media.length >= 10) { note('В одном посте не больше 10 фото.', 'err'); break; }
+      const m = { blob: f, name: f.name, video, url: URL.createObjectURL(f), type };
+      media.push(m); if (video) probe(m);
+    }
+    drawMedia();
+  });
+  $('imgs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    URL.revokeObjectURL(media.splice(Number(b.dataset.i), 1)[0].url); drawMedia();
+  });
+  function count() { const n = $('sText').value.trim().length; $('count').textContent = n ? `Знаков: ${n} из ${MAX_TEXT}` : ''; $('count').style.color = n > MAX_TEXT ? '#B5452F' : ''; }
+  $('sText').addEventListener('input', count);
+
+  // ---- send
+  const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+  let busy = false;
+  window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+  $('fSeo').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector('button[type=submit]'), bar = form.querySelector('.bar');
+    const title = $('sTitle').value.trim(), text = $('sText').value.replace(/\r\n?/g, '\n').trim();
+    if (!media.length) { note('Выберите видео или фото.', 'err'); return; }
+    if (!title || !text) { note('Нужны заголовок и текст поста.', 'err'); return; }
+    if (text.length > MAX_TEXT) { note('Текст длиннее 2200 знаков — Instagram столько не принимает. Сократите текст.', 'err'); return; }
+    await ready; btn.disabled = true; busy = true; note('Отправляю…');
+    const id = 'seo-' + new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+    try {
+      // the web app takes one request of limited size: a video travels in pieces and is put together again on our side
+      const jobs = [];
+      media.forEach((m, i) => { for (let o = 0; o < m.blob.size || o === 0; o += PIECE) jobs.push({ i, blob: m.blob.slice(o, o + PIECE) }); });
+      const total = media.reduce((n, m) => n + m.blob.size, 0); let sent = 0;
+      const files = media.map((m) => ({ name: m.name, mime: m.type, size: m.blob.size, kind: m.video ? 'video' : 'image', pieces: [],
+        ...(m.video && m.seconds ? { seconds: m.seconds, width: m.w, height: m.h } : {}) }));
+      bar.hidden = false; bar.firstElementChild.style.width = '0';
+      for (let n = 0; n < jobs.length; n++) {
+        const j = jobs[n];
+        files[j.i].pieces.push((await call({ op: 'file', piece: id, kind: 'image', mime: media[j.i].type, num: n + 1, who: name, data: await b64(j.blob) })).fileId);
+        sent += j.blob.size;
+        const pct = total ? Math.round(sent / total * 100) : 100;
+        bar.firstElementChild.style.width = pct + '%'; note(`Отправляю… ${pct} %. Не закрывайте страницу.`);
+      }
+      const doc = { id, uid, who: name, type: kind(), title, text, chars: text.length, ai: $('sAi').checked, files, created: new Date().toISOString() };
+      await call({ op: 'set', path: 'submissions/' + id, data: doc });   // written last: a post exists only when every file of it is stored
+      const got = $('got'), f0 = files[0];
+      got.innerHTML = `<h2>✅ Пост получен</h2><ul><li><b>${esc(title)}</b></li><li>` +
+        (doc.type === 'video' ? `Видео: ${esc(f0.name)} · ${mb(f0.size)} МБ${media[0].info ? ' · ' + esc(media[0].info) : ''}` : `Фото: ${files.length}`) +
+        `</li><li>Текст: ${doc.chars} знаков</li>${doc.ai ? '<li>Отметка «создано с помощью ИИ»: да</li>' : ''}<li>Куда публикуем: ${WHERE[doc.type]}</li><li>Отправлено в ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</li></ul><p style="margin:8px 0 0">Статус публикации появится в списке ниже.</p>`;
+      got.hidden = false; got.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      note('');
+      form.reset(); media.forEach((m) => URL.revokeObjectURL(m.url)); media = []; drawMedia(); count();
+      load();
+    } catch (err) { note(err && err.message === 'auth' ? 'Страница открыта только для просмотра. Чтобы сохранять решения и комментарии, откройте её по вашей персональной ссылке.' : 'Не отправилось — проверьте интернет и нажмите ещё раз. Текст и файлы не потеряны.', 'err'); }
+    bar.hidden = true; btn.disabled = false; busy = false;
+  });
+
+  async function load() {
+    let docs = [];
+    try { docs = (await call({ op: 'list' })).docs; } catch (e) { $('list').innerHTML = '<div class="item">' + (e && e.message === 'auth' ? 'Страница открыта только для просмотра. Чтобы сохранять решения и комментарии, откройте её по вашей персональной ссылке.' : 'Список не загрузился — обновите страницу.') + '</div>'; return; }
+    const st = {}; docs.filter((d) => d.path.startsWith('submissions/updatestatus-seo-')).forEach((d) => { st[d.data.id] = d.data; });
+    const items = docs.filter((d) => d.path.startsWith('submissions/seo-')).map((d) => d.data).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    $('list').innerHTML = items.length ? items.map((it) => {
+      const s = st[it.id], n = (it.files || []).length;
+      return `<div class="item"><div class="top"><span>${it.type === 'video' ? 'Видео' : 'Фото: ' + n}</span>
+        <span>${esc(it.who)} · ${esc(new Date(it.created).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</span></div>
+        <b class="t">${esc(it.title)}</b>
+        <div class="st">${s ? esc(s.text) : '⏳ Отправлено — ждёт обработки'}</div>${s && s.links ? '<div>' + Object.entries(s.links).map(([k, u]) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>` : '').filter(Boolean).join(' · ') + '</div>' : ''}</div>`;
+    }).join('') : '<div class="item">Пока постов нет.</div>';
+  }
+  load(); setInterval(load, 60000);
+})();
+</script>
+</body></html>
