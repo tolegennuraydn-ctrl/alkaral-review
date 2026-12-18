@@ -1,0 +1,38 @@
+{
+ "month": "2026-12",
+ "items": [
+  {
+   "id": "2026-12-S2",
+   "audio_note": "",
+   "group": "Декабрь — контент-план",
+   "title": "Правда или миф: AL KARAL можно давать вместе с премиксом?",
+   "item": "S2",
+   "when": "2026-12-19 12:00",
+   "segment": "",
+   "files": [
+    {
+     "type": "image",
+     "src": "media/2026-12-S2-frame1.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/2026-12-S2-frame2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/2026-12-S2-frame3.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/2026-12-S2-frame4.jpg"
+    },
+    {
+     "type": "image",
+     "src": "media/2026-12-S2-frame5.jpg"
+    }
+   ],
+   "caption": "\n",
+   "format": null
+  }
+ ]
+}
